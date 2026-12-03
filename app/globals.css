@@ -598,7 +598,7 @@ summary::-webkit-details-marker {
   display: block;
   width: 100%;
   max-width: 700px;
-  border: 2px solid transparent;
+  border: 2px solid #a9b0ab;
   transition: border-color 150ms ease;
 }
 .home-shader-link:hover,
@@ -610,6 +610,9 @@ summary::-webkit-details-marker {
   display: block;
   width: 100%;
   height: auto;
+}
+.shader-frame {
+  border: 1px solid #a9b0ab;
 }
 .site-page {
   position: relative;

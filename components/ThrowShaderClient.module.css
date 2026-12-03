@@ -59,6 +59,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  border: 1px solid #9ca3af;
   border-radius: 0.5rem;
   background: #000;
 }

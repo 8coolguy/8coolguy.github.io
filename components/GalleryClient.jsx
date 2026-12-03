@@ -48,7 +48,7 @@ export default function GalleryClient() {
             code={JSON.parse(shader.code)}
             author={shader.author}
             wrapClassName="w-full"
-            className="w-full h-auto block"
+            className="w-full h-auto block shader-frame"
             onError={() => setErrored((current) => ({ ...current, [shader.id]: true }))}
           />
         ))}
