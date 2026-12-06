@@ -91,12 +91,12 @@ export default function ThrowShaderClient() {
 
         <div className={styles.preview} role="region" aria-labelledby="shader-preview-label">
           <p id="shader-preview-label" className="text-sm text-gray-500">Live preview</p>
-          <div className={styles.previewCanvas}>
+          <div className={`${styles.previewCanvas} shader-mount`}>
             <ShaderClient
               width={700}
               height={700}
               code={code}
-              wrapClassName="w-full h-full"
+              wrapClassName="w-full h-full shader-print"
               className="w-full h-full block"
               pauseOnHidden={false}
               onError={handleShaderError}

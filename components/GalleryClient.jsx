@@ -41,16 +41,17 @@ export default function GalleryClient() {
       {shaders
         .filter((shader) => shader.code?.length > 0 && !errored[shader.id])
         .map((shader) => (
-          <ShaderClient
-            key={shader.id}
-            height={300}
-            width={300}
-            code={JSON.parse(shader.code)}
-            author={shader.author}
-            wrapClassName="w-full"
-            className="w-full h-auto block shader-frame"
-            onError={() => setErrored((current) => ({ ...current, [shader.id]: true }))}
-          />
+          <div key={shader.id} className="w-full shader-mount">
+            <ShaderClient
+              height={300}
+              width={300}
+              code={JSON.parse(shader.code)}
+              author={shader.author}
+              wrapClassName="w-full shader-print"
+              className="w-full h-auto block"
+              onError={() => setErrored((current) => ({ ...current, [shader.id]: true }))}
+            />
+          </div>
         ))}
     </div>
   );

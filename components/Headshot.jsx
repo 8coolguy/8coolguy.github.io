@@ -33,13 +33,13 @@ export default function Headshot() {
 
   return (
     <div className="home-shader-row">
-      <Link className="home-shader-link" href="/gallery/" aria-label="Open the shader gallery">
+      <Link className="home-shader-link shader-mount" href="/gallery/" aria-label="Open the shader gallery">
         <ShaderClient
           height={500}
           width={700}
           code={shader}
           author={author}
-          wrapClassName="home-shader"
+          wrapClassName="home-shader shader-print"
           className="home-shader-canvas"
           aria-label="Featured community shader"
         />

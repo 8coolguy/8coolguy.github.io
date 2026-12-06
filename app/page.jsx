@@ -95,7 +95,6 @@ export default function HomePage() {
         <main>
           <div className={styles.hero}>
             <section className={styles.intro} aria-label="About Arnav">
-              <p className={styles.eyebrow}><span className={styles.dot} /> Backend engineer & curious human</p>
               <h1>Arnav{" "}<br />Choudhury<span className={styles.titleDot}>.</span></h1>
               <div className={styles.socials}><Navigation /></div>
               <div className={styles.introBottom}>
@@ -105,9 +104,6 @@ export default function HomePage() {
             </section>
             <figure className={styles.shader} aria-label="Live community shader">
               <Headshot />
-              <figcaption>
-                <a href="/gallery/">A shader from the community. Click to explore the gallery</a>
-              </figcaption>
             </figure>
           </div>
           <section className={styles.work} id="selected-work" aria-label="Selected work">
