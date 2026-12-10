@@ -6,17 +6,17 @@ import { SITE_URL } from "@/lib/site";
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Arnav C.",
-    template: "%s | Arnav C.",
+    default: "8coolguy's Workshop",
+    template: "%s | 8coolguy's Workshop",
   },
   description:
-    "Arnav C.'s projects in full-stack development, graphics, machine learning, embedded systems, and games.",
+    "8coolguy's projects in full-stack development, graphics, machine learning, embedded systems, and games.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Arnav C.",
-    title: "Arnav C.",
+    siteName: "8coolguy's Workshop",
+    title: "8coolguy's Workshop",
     description:
       "Projects in full-stack development, graphics, machine learning, embedded systems, and games.",
   },
