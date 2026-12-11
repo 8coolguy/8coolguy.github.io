@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Navigation from "@/components/Navigation";
-import { getPost, getPostSlugs } from "@/lib/posts";
+import { formatPostDate, getPost, getPostSlugs } from "@/lib/posts";
 import styles from "./post.module.css";
 
 export const dynamicParams = false;
@@ -47,6 +47,11 @@ export default async function BlogPostPage({ params }) {
         <article className={styles.article} aria-labelledby="post-heading">
           <header className={styles.header}>
             <h1 id="post-heading" className="font-bold text-4xl md:text-7xl text-center mt-4 mb-2">{post.title}</h1>
+            {post.date ? (
+              <p className="text-center text-sm text-gray-500 mb-2">
+                <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              </p>
+            ) : null}
             {post.tags.length ? <p className="text-center text-sm text-gray-500 mb-4">{post.tags.join(" · ")}</p> : null}
             <Navigation />
           </header>

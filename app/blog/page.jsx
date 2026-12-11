@@ -1,5 +1,5 @@
 import Navigation from "@/components/Navigation";
-import { getAllPosts } from "@/lib/posts";
+import { formatPostDate, getAllPosts } from "@/lib/posts";
 
 export const metadata = {
   title: "Blog",
@@ -15,7 +15,8 @@ export default function BlogPage() {
     result[year].push(post);
     return result;
   }, {});
-  const years = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+  const years = Object.keys(groups).filter((year) => year !== "Misc").sort((a, b) => b.localeCompare(a));
+  if (groups.Misc) years.push("Misc");
 
   return (
     <div className="site-page">
@@ -35,6 +36,9 @@ export default function BlogPage() {
                       <summary className="cursor-pointer flex items-center justify-between gap-2">
                         <span className="break-words">
                           <span className="font-bold block">{post.title}</span>
+                          {post.date ? (
+                            <time dateTime={post.date} className="block text-sm text-gray-500">{formatPostDate(post.date)}</time>
+                          ) : null}
                           {post.tags.length ? (
                             <span className="text-sm text-gray-500">{post.tags.join(" · ")}</span>
                           ) : null}
