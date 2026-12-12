@@ -4,7 +4,7 @@ import { faGithub, faInstagram, faLinkedin, faStrava } from "@fortawesome/free-b
 
 const links = [
   ["Instagram", "https://www.instagram.com/notarnav123", faInstagram],
-  ["LinkedIn", "https://www.linkedin.com/in/arnav-choudhury-scu/", faLinkedin],
+  ["LinkedIn", "https://www.linkedin.com/in/arnavchoudhuryscu/", faLinkedin],
   ["GitHub", "https://github.com/8coolguy", faGithub],
   ["Strava", "https://www.strava.com/athletes/33234384", faStrava],
   ["Blog", "/blog/", faRss],
