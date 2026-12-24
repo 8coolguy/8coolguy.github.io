@@ -20,15 +20,31 @@
 .wordmark { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; }
 .wordmark img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
 .header nav { display: flex; gap: 34px; font-size: 13px; }
-.hero { position: relative; padding-top: 72px; }
-.intro h1 { font-size: clamp(66px, 9.1vw, 133px); line-height: .93; letter-spacing: -.075em; font-weight: 600; margin: 28px 0 8px; }
-.intro h1 br { display: none; }
+.hero {
+  --hero-pad: clamp(24px, 4svh, 48px);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(32px, 4vw, 64px);
+  min-height: calc(100svh - 100px);
+  padding-block: var(--hero-pad);
+  border-bottom: 1px dashed var(--line);
+}
+.intro { min-width: 0; }
+.intro h1 { font-size: clamp(56px, 7vw, 108px); line-height: .93; letter-spacing: -.075em; font-weight: 600; margin: 0 0 16px; }
 .titleDot { color: var(--accent); }
 .socials { margin: 0 0 20px; font-size: 1rem; }
-.introBottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+/* Offset the icon links' 10px padding so the first icon lines up with the text. */
+.socials :global(.flex) { justify-content: flex-start; margin-left: -10px; }
+.introBottom { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .bio { max-width: 445px; line-height: 1.75; font-size: 14px; color: var(--muted); }
 .textLink { padding-bottom: 8px; border-bottom: 1px dashed var(--ink); font-size: 13px; white-space: nowrap; }
-.shader { margin: 40px 0 0; }
+.shader { margin: 0; min-width: 0; }
+/* Keep the 7:5 shader short enough that the intro, shader and divider all fit
+   on the first screen. 100px is the header; the rest is the hero's padding
+   plus the paper mount and author caption around the canvas. */
+.shader :global(.home-shader-row) { max-width: min(700px, calc((100svh - 100px - 2 * var(--hero-pad) - 90px) * 1.4)); }
 .work { margin-top: 64px; scroll-margin-top: 24px; }
 .sectionHeading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px dashed var(--line); margin-bottom: 26px; }
 .sectionHeading h2 { font-size: 18px; font-weight: 500; letter-spacing: -.5px; }
@@ -63,6 +79,10 @@
 
 @media (max-width: 1000px) {
   .page { padding-inline: 28px; }
+  /* Stacked: the intro sits above the shader, so the shader can use the full
+     width; the hero still fills the screen and grows if the content needs it. */
+  .hero { grid-template-columns: 1fr; align-content: center; }
+  .shader :global(.home-shader-row) { max-width: 700px; }
   .projectHeading { display: block; }
   .projectHeading h3 { margin-bottom: 6px; }
 }
@@ -72,12 +92,10 @@
   .header { height: 82px; gap: 15px; padding-right: 0; }
   .wordmark { width: 40px; height: 40px; }
   .header nav { gap: 20px; font-size: 11px; }
-  .hero { padding-top: 44px; }
-  .intro h1 { font-size: clamp(55px, 13vw, 88px); }
-  .intro h1 br { display: block; }
-  .introBottom { display: block; }
+  .hero { --hero-pad: 20px; min-height: calc(100svh - 82px); gap: 20px; }
+  .intro h1 { font-size: clamp(48px, 13vw, 88px); }
+  .introBottom { gap: 18px; }
   .bio { font-size: 13px; }
-  .textLink { display: inline-block; margin-top: 24px; }
   .work { margin-top: 40px; }
   .sectionHeading > span { display: none; }
   .projects { grid-template-columns: 1fr; gap: 30px; }
