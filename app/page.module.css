@@ -19,7 +19,7 @@
 .header { display: flex; align-items: center; justify-content: space-between; height: 100px; border-bottom: 1px dashed var(--line); padding-right: 50px; gap: 24px; }
 .wordmark { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; }
 .wordmark img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 50%; }
-.header nav { display: flex; gap: 34px; font-size: 13px; }
+.header nav { display: flex; gap: 34px; font-size: 15px; }
 .hero {
   --hero-pad: clamp(24px, 4svh, 48px);
   position: relative;
@@ -38,8 +38,8 @@
 /* Offset the icon links' 10px padding so the first icon lines up with the text. */
 .socials :global(.flex) { justify-content: flex-start; margin-left: -10px; }
 .introBottom { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.bio { max-width: 445px; line-height: 1.75; font-size: 14px; color: var(--muted); }
-.textLink { padding-bottom: 8px; border-bottom: 1px dashed var(--ink); font-size: 13px; white-space: nowrap; }
+.bio { max-width: 445px; line-height: 1.65; font-size: 17px; color: var(--muted); }
+.textLink { padding-bottom: 8px; border-bottom: 1px dashed var(--ink); font-size: 15px; white-space: nowrap; }
 .shader { margin: 0; min-width: 0; }
 /* Keep the 7:5 shader short enough that the intro, shader and divider all fit
    on the first screen. 100px is the header; the rest is the hero's padding
@@ -57,20 +57,20 @@
 .project:hover .projectMedia img { transform: scale(1.025); }
 .projectHeading { padding-top: 17px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .projectHeading h3 { font-size: 18px; font-weight: 500; letter-spacing: -.6px; }
-.category { font-size: 10px; color: var(--muted); white-space: nowrap; }
+.category { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .details { margin-top: 12px; }
-.details summary { display: flex; justify-content: space-between; align-items: center; font-size: 11px; padding: 6px 0; color: var(--muted); }
+.details summary { display: flex; justify-content: space-between; align-items: center; font-size: 14px; padding: 6px 0; color: var(--muted); }
 .details summary::-webkit-details-marker { display: none; }
 .details[open] summary > span:last-child { transform: rotate(45deg); }
-.details p { padding-top: 7px; max-width: 540px; font-size: 12px; line-height: 1.8; color: var(--muted); }
-.projectLinks { display: flex; gap: 22px; font-size: 11px; margin-top: 14px; }
+.details p { padding-top: 7px; max-width: 540px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.projectLinks { display: flex; gap: 22px; font-size: 14px; margin-top: 14px; }
 .projectNote { height: 100%; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; border-block: 1px dashed var(--line); }
-.projectNote > span { font-size: 11px; color: var(--muted); }
+.projectNote > span { font-size: 14px; color: var(--muted); }
 .projectNote strong { font-size: clamp(22px, 3.4vw, 46px); font-weight: 400; line-height: 1.12; letter-spacing: -1px; }
 .featuredProject { grid-column: 1 / -1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
 .featuredProject .projectHeading { display: block; }
 .featuredProject .projectHeading h3 { font-size: 30px; margin-bottom: 10px; }
-.allWork { display: flex; justify-content: space-between; gap: 20px; border-block: 1px dashed var(--line); padding: 25px 0; margin-top: 40px; font-size: 13px; }
+.allWork { display: flex; justify-content: space-between; gap: 20px; border-block: 1px dashed var(--line); padding: 25px 0; margin-top: 40px; font-size: 15px; }
 .allWork > span { white-space: nowrap; }
 
 @media (min-width: 1500px) {
@@ -91,21 +91,19 @@
   .page { padding-inline: 22px; }
   .header { height: 82px; gap: 15px; padding-right: 0; }
   .wordmark { width: 40px; height: 40px; }
-  .header nav { gap: 20px; font-size: 11px; }
+  .header nav { gap: 14px; font-size: 13px; white-space: nowrap; }
   .hero { --hero-pad: 20px; min-height: calc(100svh - 82px); gap: 20px; }
   .intro h1 { font-size: clamp(48px, 13vw, 88px); }
   .introBottom { gap: 18px; }
-  .bio { font-size: 13px; }
+  .bio { font-size: 16px; }
   .work { margin-top: 40px; }
   .sectionHeading > span { display: none; }
   .projects { grid-template-columns: 1fr; gap: 30px; }
   .projectHeading { display: flex; }
   .projectHeading h3 { font-size: 18px; }
-  .category { font-size: 8px; }
+  .category { font-size: 12px; }
   .featuredProject { grid-column: auto; display: block; }
   .featuredProject .projectHeading h3 { font-size: 18px; margin-bottom: 6px; }
-  .allWork { font-size: 11px; }
-  .allWork > span { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
