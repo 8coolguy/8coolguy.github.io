@@ -47,7 +47,7 @@
 .shader :global(.home-shader-row) { max-width: min(700px, calc((100svh - 100px - 2 * var(--hero-pad) - 90px) * 1.4)); }
 .work { margin-top: 64px; scroll-margin-top: 24px; }
 .sectionHeading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px dashed var(--line); margin-bottom: 26px; }
-.sectionHeading h2 { font-size: 18px; font-weight: 500; letter-spacing: -.5px; }
+.sectionHeading h2 { font-size: 32px; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
 .sectionHeading > span { font-size: 11px; color: var(--muted); }
 .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 24px; }
 .project { min-width: 0; }
@@ -97,6 +97,7 @@
   .introBottom { gap: 18px; }
   .bio { font-size: 16px; }
   .work { margin-top: 40px; }
+  .sectionHeading h2 { font-size: 26px; }
   .sectionHeading > span { display: none; }
   .projects { grid-template-columns: 1fr; gap: 30px; }
   .projectHeading { display: flex; }

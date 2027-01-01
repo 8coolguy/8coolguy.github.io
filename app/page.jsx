@@ -109,7 +109,7 @@ export default function HomePage() {
           </div>
           <section className={styles.work} id="selected-work" aria-label="Selected work">
             <div className={styles.sectionHeading}>
-              <h1>Projects</h1>
+              <h2>Projects</h2>
             </div>
             <div className={styles.projects}>
               {pinnedProjects.map((project, index) => <Project key={project.name} project={project} index={index} />)}
