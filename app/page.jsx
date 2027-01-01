@@ -89,6 +89,7 @@ export default function HomePage() {
           <nav aria-label="Page navigation">
             <a href="#selected-work">Projects</a>
             <a href="/blog/">Blog</a>
+            <a href="/other-work/">More Projects</a>
             <a href="/resume/">Resume</a>
           </nav>
         </header>
@@ -108,14 +109,13 @@ export default function HomePage() {
           </div>
           <section className={styles.work} id="selected-work" aria-label="Selected work">
             <div className={styles.sectionHeading}>
-              <h2>Selected work</h2>
-              <span>A few things I’ve built</span>
+              <h1>Projects</h1>
             </div>
             <div className={styles.projects}>
               {pinnedProjects.map((project, index) => <Project key={project.name} project={project} index={index} />)}
             </div>
             <a className={styles.allWork} href="/other-work/">
-              There’s more where that came from.<span>All other work</span>
+              <span>All other work</span>
             </a>
           </section>
         </main>

@@ -2,7 +2,7 @@
 title: "Oculta"
 year: 2024
 coverImage: "https://imgur.com/siCEa2w.gif"
-date: "2021-08-14"
+date: "2024-08-14"
 tags:
   - C++
   - Cryptography
