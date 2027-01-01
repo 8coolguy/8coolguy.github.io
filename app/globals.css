@@ -756,6 +756,13 @@ summary::-webkit-details-marker {
   border-color: #fff;
   outline: 1px solid #34414a;
 }
+/* No drawing on phones. Keep in sync with PHONE_QUERY in PaperCanvas.jsx. */
+@media (max-width: 700px), (pointer: coarse) and (max-height: 500px) {
+  .paper-canvas,
+  .paper-controls {
+    display: none;
+  }
+}
 html {
   cursor: crosshair;
   min-height: 100%;

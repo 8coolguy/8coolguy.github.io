@@ -12,6 +12,8 @@ const INK_COLORS = [
   { name: "Green", value: "#2f8a62" },
   { name: "Yellow", value: "#c28a22" },
 ];
+// Phones in either orientation. Keep in sync with the media query in globals.css.
+const PHONE_QUERY = "(max-width: 700px), (pointer: coarse) and (max-height: 500px)";
 const STORAGE_PREFIX = "paper-sketch:";
 const BLOCKED_ELEMENTS = [
   "a",
@@ -28,6 +30,10 @@ const BLOCKED_ELEMENTS = [
   "canvas:not(.paper-canvas)",
   "[contenteditable='true']",
 ].join(",");
+
+function isPhone() {
+  return window.matchMedia(PHONE_QUERY).matches;
+}
 
 function storageKey(pathname = window.location.pathname) {
   return `${STORAGE_PREFIX}${pathname}`;
@@ -132,7 +138,7 @@ export default function PaperCanvas() {
   const redraw = useCallback(() => {
     const canvas = canvasRef.current;
     const context = contextRef.current;
-    if (!canvas || !context) return;
+    if (!canvas || !context || isPhone()) return;
 
     const ratio = window.devicePixelRatio || 1;
     const { width, height } = getPaperSize();
@@ -252,7 +258,7 @@ export default function PaperCanvas() {
     }
 
     function handlePointerDown(event) {
-      if (event.button !== 0 || event.isPrimary === false) return;
+      if (isPhone() || event.button !== 0 || event.isPrimary === false) return;
       if (event.target instanceof Element && event.target.closest("[data-paper-controls]")) {
         return;
       }
