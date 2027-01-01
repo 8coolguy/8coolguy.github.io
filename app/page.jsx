@@ -83,13 +83,13 @@ export default function HomePage() {
     <div className={styles.page}>
       <div className={styles.shell}>
         <header className={styles.header}>
-          <a href="/" className={styles.wordmark} aria-label="Arnav C. home">
+          <a href="/" className={styles.wordmark} aria-label="8coolguy's Workshop">
             <img src="/icon.png" alt="" width="48" height="48" />
           </a>
           <nav aria-label="Page navigation">
-            <a href="#selected-work">Work</a>
-            <a href="/blog/">Writing</a>
-            <a href="/resume/">Résumé</a>
+            <a href="#selected-work">Projects</a>
+            <a href="/blog/">Blog</a>
+            <a href="/resume/">Resume</a>
           </nav>
         </header>
         <main>
